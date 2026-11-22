@@ -1,0 +1,61 @@
+{
+  "controller": "computed-torque",
+  "completed": true,
+  "success": true,
+  "grasped": true,
+  "placed": true,
+  "frame_count": 136,
+  "simulation_duration_seconds": 4.05,
+  "object_start_position_m": [
+    1.45,
+    0.2,
+    0.5
+  ],
+  "destination_m": [
+    0.8,
+    1.1,
+    0.7
+  ],
+  "final_object_position_m": [
+    0.8,
+    1.1,
+    0.7000000000000001
+  ],
+  "final_position_error_m": 1.1102230246251565e-16,
+  "maximum_joint_speed_rad_s": 3.563678139924767,
+  "maximum_joint_tracking_error_rad": 1.083880197300367,
+  "minimum_gripper_aperture_m": 0.08,
+  "joint_angle_limits_degrees": [
+    [
+      -180,
+      180
+    ],
+    [
+      0,
+      180
+    ],
+    [
+      0,
+      180
+    ],
+    [
+      -90,
+      90
+    ]
+  ],
+  "link_lengths_m": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "nominal_masses_kg": {
+    "upper_arm": 1.0,
+    "forearm": 0.75,
+    "gripper": 0.2,
+    "object_payload": 0.1
+  },
+  "notes": "3D demo uses a nominal rigid-link model for computed torque and a geometric spherical-proxy grasp rule; it is not a general contact-dynamics simulator.",
+  "return_home_supported": false,
+  "return_home_note": "The existing path ends at placement; it has no return-home segment.",
+  "physical_contact_model": false
+}

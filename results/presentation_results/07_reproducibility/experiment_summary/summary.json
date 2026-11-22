@@ -1,0 +1,201 @@
+{
+  "kinematics": {
+    "forward_configurations": 5.0,
+    "inverse_targets": 4.0,
+    "max_ik_residual_m": 5.284493311397887e-07,
+    "successful_ik_targets": 4.0,
+    "sampled_workspace_points": 6561.0
+  },
+  "gravity_dynamics": {
+    "samples": 51,
+    "duration_s": 0.5,
+    "gravity_vs_zero_max_q_difference_rad": 1.3413225710988521,
+    "gravity_energy_range_J": 1.0663786298437117e-08,
+    "zero_gravity_energy_range_J": 0.0,
+    "static_holding_rows": 4
+  },
+  "controllers": {
+    "pd": {
+      "joint_rmse_rad": 0.5624244600125681,
+      "joint_max_abs_error_rad": 1.34159343438285,
+      "joint_mean_abs_error_rad": 0.4319480792436774,
+      "settling_time_s": -1.0,
+      "overshoot_rad": 0.3602617546967508,
+      "peak_torque_Nm": 469.8474921205669,
+      "integrated_squared_error_rad2_s": 1.5891996672401443,
+      "endpoint_rmse_m": 1.2899749912113256,
+      "wall_runtime_s": 0.0781500999992204,
+      "mpc_mean_call_ms": 0.0
+    },
+    "inverse_dynamics_feedforward_pd": {
+      "joint_rmse_rad": 0.0010132434896784359,
+      "joint_max_abs_error_rad": 0.001871455959428281,
+      "joint_mean_abs_error_rad": 0.0008590257891880181,
+      "settling_time_s": 0.0,
+      "overshoot_rad": 0.0,
+      "peak_torque_Nm": 13.776047665811907,
+      "integrated_squared_error_rad2_s": 5.152772500757027e-06,
+      "endpoint_rmse_m": 0.001748260978315936,
+      "wall_runtime_s": 0.09792790000028617,
+      "mpc_mean_call_ms": 0.0
+    },
+    "computed_torque": {
+      "joint_rmse_rad": 0.0009278455385457538,
+      "joint_max_abs_error_rad": 0.0015231450440760241,
+      "joint_mean_abs_error_rad": 0.0007934042853855025,
+      "settling_time_s": 0.0,
+      "overshoot_rad": 0.0,
+      "peak_torque_Nm": 13.77146564070396,
+      "integrated_squared_error_rad2_s": 4.3055433729683e-06,
+      "endpoint_rmse_m": 0.0011915359330974809,
+      "wall_runtime_s": 0.13619120000021212,
+      "mpc_mean_call_ms": 0.0
+    },
+    "mpc": {
+      "joint_rmse_rad": 0.21185482805074526,
+      "joint_max_abs_error_rad": 0.3527502522070891,
+      "joint_mean_abs_error_rad": 0.16965950163165947,
+      "settling_time_s": -1.0,
+      "overshoot_rad": 0.0898260276513681,
+      "peak_torque_Nm": 15.890050597270054,
+      "integrated_squared_error_rad2_s": 0.22490052355821727,
+      "endpoint_rmse_m": 0.5585884802856744,
+      "wall_runtime_s": 19.676680800000213,
+      "mpc_mean_call_ms": 155.50103571429588
+    }
+  },
+  "trajectory_tracking": {
+    "straight_line": {
+      "endpoint_rmse_m": 0.00013912055476230896,
+      "endpoint_max_error_m": 0.00019796218721543086,
+      "endpoint_mean_error_m": 0.00012489438736293645,
+      "duration_s": 2.4999999999999907,
+      "peak_torque_Nm": 12.410908986864184,
+      "max_joint_speed_rad_s": 0.2908393656211584
+    },
+    "circular": {
+      "endpoint_rmse_m": 0.0017530694659608351,
+      "endpoint_max_error_m": 0.006972726485226184,
+      "endpoint_mean_error_m": 0.0011443834709675017,
+      "duration_s": 2.4999999999999907,
+      "peak_torque_Nm": 23.402815038226848,
+      "max_joint_speed_rad_s": 0.46923309550433356
+    },
+    "figure_eight": {
+      "endpoint_rmse_m": 0.0022635281828163865,
+      "endpoint_max_error_m": 0.008026815683267591,
+      "endpoint_mean_error_m": 0.00166985064442857,
+      "duration_s": 2.4999999999999907,
+      "peak_torque_Nm": 12.481278508596668,
+      "max_joint_speed_rad_s": 0.7989727187374395
+    }
+  },
+  "3d_pick_place": {
+    "controller": "computed-torque",
+    "completed": true,
+    "success": true,
+    "grasped": true,
+    "placed": true,
+    "frame_count": 136,
+    "simulation_duration_seconds": 4.05,
+    "object_start_position_m": [
+      1.45,
+      0.2,
+      0.5
+    ],
+    "destination_m": [
+      0.8,
+      1.1,
+      0.7
+    ],
+    "final_object_position_m": [
+      0.8,
+      1.1,
+      0.7000000000000001
+    ],
+    "final_position_error_m": 1.1102230246251565e-16,
+    "maximum_joint_speed_rad_s": 3.563678139924767,
+    "maximum_joint_tracking_error_rad": 1.083880197300367,
+    "minimum_gripper_aperture_m": 0.08,
+    "joint_angle_limits_degrees": [
+      [
+        -180,
+        180
+      ],
+      [
+        0,
+        180
+      ],
+      [
+        0,
+        180
+      ],
+      [
+        -90,
+        90
+      ]
+    ],
+    "link_lengths_m": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "nominal_masses_kg": {
+      "upper_arm": 1.0,
+      "forearm": 0.75,
+      "gripper": 0.2,
+      "object_payload": 0.1
+    },
+    "notes": "3D demo uses a nominal rigid-link model for computed torque and a geometric spherical-proxy grasp rule; it is not a general contact-dynamics simulator.",
+    "return_home_supported": false,
+    "return_home_note": "The existing path ends at placement; it has no return-home segment.",
+    "physical_contact_model": false,
+    "screenshots": [
+      "01_initial",
+      "02_moving_to_object",
+      "03_approach",
+      "04_alignment",
+      "05_gripper_closure",
+      "06_transfer",
+      "07_release"
+    ]
+  },
+  "mpc_disturbance": {
+    "nominal_mpc": {
+      "joint_rmse_rad": 0.08069007976593587,
+      "joint_max_abs_error_rad": 0.1273207126662333,
+      "joint_mean_abs_error_rad": 0.06651247812285137,
+      "settling_time_s": -1.0,
+      "overshoot_rad": 0.028803157165860738,
+      "peak_torque_Nm": 14.753940098575686,
+      "integrated_squared_error_rad2_s": 0.03924660427478963,
+      "endpoint_rmse_m": 0.21199975282342248,
+      "wall_runtime_s": 18.006248400000004,
+      "mpc_mean_call_ms": 0.0
+    },
+    "disturbed_mpc": {
+      "joint_rmse_rad": 0.15976402185714433,
+      "joint_max_abs_error_rad": 0.31246896761640003,
+      "joint_mean_abs_error_rad": 0.12953199178842825,
+      "settling_time_s": -1.0,
+      "overshoot_rad": 0.0744173847078286,
+      "peak_torque_Nm": 24.09899417631629,
+      "integrated_squared_error_rad2_s": 0.15421020703202007,
+      "endpoint_rmse_m": 0.42405931076892006,
+      "wall_runtime_s": 16.432078300000285,
+      "mpc_mean_call_ms": 0.0
+    },
+    "disturbed_pd": {
+      "joint_rmse_rad": 0.727884641049052,
+      "joint_max_abs_error_rad": 1.13307230477847,
+      "joint_mean_abs_error_rad": 0.6431392155915377,
+      "settling_time_s": -1.0,
+      "overshoot_rad": 0.0,
+      "peak_torque_Nm": 271.2409390044105,
+      "integrated_squared_error_rad2_s": 3.1946319220357293,
+      "endpoint_rmse_m": 1.1059635959424488,
+      "wall_runtime_s": 0.06960569999955624,
+      "mpc_mean_call_ms": 0.0
+    }
+  }
+}

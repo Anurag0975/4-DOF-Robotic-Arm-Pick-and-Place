@@ -1,0 +1,39 @@
+# Gravity-enabled two-link vertical-plane reach.
+# X is horizontal, Y is upward, and gravity acts along negative Y.
+
+[skeleton]
+base_length = 0.0
+
+[[skeleton.link]]
+length = 1.0
+mass = 1.0
+inertia = 0.1
+com = [0.5, 0.0]
+limits = [-180.0, 180.0]
+
+[[skeleton.link]]
+length = 0.8
+mass = 0.8
+inertia = 0.05
+com = [0.4, 0.0]
+limits = [-180.0, 180.0]
+
+[initial]
+q = [34.4, 57.3]
+
+[task]
+type = "reaching"
+target = { pos = [-0.45, 1.55], tolerance = 0.02 }
+duration = 2.0
+schedule = "minimum_jerk"
+
+[simulator]
+dt = 0.002
+gravity_enabled = false
+gravity_magnitude = 9.81
+gravity_direction = [0.0, -1.0]
+
+[controller]
+type = "computed_torque"
+kp = 200.0
+kd = 30.0

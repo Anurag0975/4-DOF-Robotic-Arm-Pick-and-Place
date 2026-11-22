@@ -1,0 +1,502 @@
+{
+  "experiment_id": "skelarm-gravity-presentation-2026-11-11",
+  "created_utc": "2026-11-11T18:24:26Z",
+  "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "execution_status": "completed",
+  "repository_commit": null,
+  "repository_commit_note": "Unavailable: this workspace has no Git metadata.",
+  "robot_parameters": {
+    "links": [
+      {
+        "length_m": 1.0,
+        "mass_kg": 1.0,
+        "inertia_kg_m2": 0.1,
+        "com_m": [
+          0.5,
+          0.0
+        ]
+      },
+      {
+        "length_m": 0.8,
+        "mass_kg": 0.8,
+        "inertia_kg_m2": 0.05,
+        "com_m": [
+          0.4,
+          0.0
+        ]
+      }
+    ],
+    "parameter_status": "Illustrative assumptions; not CAD-calibrated."
+  },
+  "gravity": {
+    "enabled": true,
+    "magnitude_m_s2": 9.81,
+    "direction": [
+      0.0,
+      -1.0
+    ]
+  },
+  "time_step_s": {
+    "gravity_dynamics": 0.01,
+    "controller_comparison": 0.02,
+    "trajectory_tracking": 0.01,
+    "mpc_disturbance": 0.03,
+    "pick_place_3d": null
+  },
+  "random_seed": null,
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "imageio": "2.37.3",
+    "PyQt6": "6.11.0",
+    "skelarm": "0.5.0"
+  },
+  "initial_conditions": {
+    "gravity_dynamics_q_rad": [
+      0.6,
+      0.8
+    ],
+    "controller_comparison_q_rad": [
+      0.35,
+      0.8
+    ],
+    "mpc_disturbance_q_rad": [
+      0.35,
+      0.8
+    ],
+    "trajectory_tracking": "Each trajectory starts from IK for its first task-space point.",
+    "pick_place_3d_object_position_m": [
+      1.45,
+      0.2,
+      0.5
+    ],
+    "pick_place_3d_destination_m": [
+      0.8,
+      1.1,
+      0.7
+    ]
+  },
+  "experiment_settings": {
+    "kinematics": {
+      "status": "completed",
+      "output_files": [
+        "01_kinematics/"
+      ],
+      "forward_configurations": 5,
+      "inverse_targets": 4,
+      "workspace_samples": 6561
+    },
+    "gravity_dynamics": {
+      "status": "completed",
+      "gravity_vectors_m_s2": {
+        "enabled": [
+          0.0,
+          -9.81
+        ],
+        "disabled": [
+          0.0,
+          0.0
+        ]
+      },
+      "duration_s": 0.5,
+      "dt_s": 0.01,
+      "applied_torque_Nm": [
+        0.0,
+        0.0
+      ],
+      "output_files": [
+        "02_gravity_enabled_dynamics/"
+      ]
+    },
+    "controller_comparison": {
+      "status": "completed",
+      "controllers": [
+        "uncompensated joint PD",
+        "inverse-dynamics feedforward PD with gravity",
+        "computed torque with gravity",
+        "MPC with gravity"
+      ],
+      "pd_gains": {
+        "kp": 15.0,
+        "kd": 7.0
+      },
+      "mpc": {
+        "horizon": 3,
+        "max_iter": 10,
+        "dt_s": 0.02
+      },
+      "reference": "minimum-jerk joint trajectory",
+      "duration_s": 2.5,
+      "dt_s": 0.02,
+      "output_files": [
+        "03_controller_comparison/"
+      ]
+    },
+    "trajectory_tracking": {
+      "status": "completed",
+      "controller": "computed torque with gravity",
+      "duration_s": 2.5,
+      "dt_s": 0.01,
+      "curves": [
+        "straight line",
+        "circle",
+        "vertical lemniscate"
+      ],
+      "output_files": [
+        "04_trajectory_tracking/"
+      ]
+    },
+    "pick_place_3d": {
+      "status": "completed",
+      "controller": "computed torque",
+      "frames_per_leg": 40,
+      "physical_contact_model": false,
+      "return_home_supported": false,
+      "output_files": [
+        "05_pick_and_place_3d/"
+      ]
+    },
+    "mpc_disturbance": {
+      "status": "completed",
+      "controllers": [
+        "MPC",
+        "uncompensated PD"
+      ],
+      "pd_gains": {
+        "kp": 15.0,
+        "kd": 7.0
+      },
+      "mpc": {
+        "horizon": 3,
+        "max_iter": 8,
+        "dt_s": 0.03
+      },
+      "disturbance": {
+        "type": "external end-effector force",
+        "force_N": [
+          4.0,
+          0.0
+        ],
+        "start_s": 1.2,
+        "end_s_exclusive": 1.5
+      },
+      "duration_s": 3.0,
+      "dt_s": 0.03,
+      "output_files": [
+        "06_mpc_disturbance_response/"
+      ]
+    }
+  },
+  "simulation_logs": [
+    "07_reproducibility\\simulation_logs\\gravity_free.sklog.npz",
+    "07_reproducibility\\simulation_logs\\gravity_enabled.sklog.npz",
+    "07_reproducibility\\simulation_logs\\controller_pd.sklog.npz",
+    "07_reproducibility\\simulation_logs\\controller_inverse_dynamics_feedforward_pd.sklog.npz",
+    "07_reproducibility\\simulation_logs\\controller_computed_torque.sklog.npz",
+    "07_reproducibility\\simulation_logs\\controller_mpc.sklog.npz",
+    "07_reproducibility\\simulation_logs\\trajectory_straight_line.sklog.npz",
+    "07_reproducibility\\simulation_logs\\trajectory_circular.sklog.npz",
+    "07_reproducibility\\simulation_logs\\trajectory_figure_eight.sklog.npz",
+    "07_reproducibility\\simulation_logs\\disturbance_nominal_mpc.sklog.npz",
+    "07_reproducibility\\simulation_logs\\disturbance_disturbed_mpc.sklog.npz",
+    "07_reproducibility\\simulation_logs\\disturbance_disturbed_pd.sklog.npz"
+  ],
+  "generated_files": [
+    "01_kinematics\\data\\forward_kinematics.csv",
+    "01_kinematics\\data\\inverse_kinematics.csv",
+    "01_kinematics\\data\\joint_configurations.csv",
+    "01_kinematics\\data\\workspace_samples.csv",
+    "01_kinematics\\plots\\five_configurations.png",
+    "01_kinematics\\plots\\ik_position_error.png",
+    "01_kinematics\\plots\\ik_solutions.png",
+    "01_kinematics\\plots\\sampled_workspace.png",
+    "02_gravity_enabled_dynamics\\data\\gravity_enabled.csv",
+    "02_gravity_enabled_dynamics\\data\\gravity_free.csv",
+    "02_gravity_enabled_dynamics\\data\\static_holding_torques.csv",
+    "02_gravity_enabled_dynamics\\plots\\ddq.png",
+    "02_gravity_enabled_dynamics\\plots\\dq.png",
+    "02_gravity_enabled_dynamics\\plots\\gravity_torque.png",
+    "02_gravity_enabled_dynamics\\plots\\kinetic_energy.png",
+    "02_gravity_enabled_dynamics\\plots\\mechanical_energy.png",
+    "02_gravity_enabled_dynamics\\plots\\potential_energy.png",
+    "02_gravity_enabled_dynamics\\plots\\q.png",
+    "02_gravity_enabled_dynamics\\plots\\tau.png",
+    "03_controller_comparison\\computed_torque\\computed_torque.sklog.npz",
+    "03_controller_comparison\\data\\controller_metrics.csv",
+    "03_controller_comparison\\inverse_dynamics_feedforward_pd\\inverse_dynamics_feedforward_pd.sklog.npz",
+    "03_controller_comparison\\mpc\\mpc.sklog.npz",
+    "03_controller_comparison\\pd\\pd.sklog.npz",
+    "03_controller_comparison\\plots\\joint_tracking.png",
+    "03_controller_comparison\\plots\\metrics.png",
+    "03_controller_comparison\\plots\\torque_comparison.png",
+    "03_controller_comparison\\plots\\tracking_error.png",
+    "04_trajectory_tracking\\circular\\trajectory_circular.sklog.npz",
+    "04_trajectory_tracking\\data\\circular.csv",
+    "04_trajectory_tracking\\data\\figure_eight.csv",
+    "04_trajectory_tracking\\data\\straight_line.csv",
+    "04_trajectory_tracking\\figure_eight\\trajectory_figure_eight.sklog.npz",
+    "04_trajectory_tracking\\plots\\circular_dq.png",
+    "04_trajectory_tracking\\plots\\circular_error.png",
+    "04_trajectory_tracking\\plots\\circular_path.png",
+    "04_trajectory_tracking\\plots\\circular_q.png",
+    "04_trajectory_tracking\\plots\\circular_tau.png",
+    "04_trajectory_tracking\\plots\\figure_eight_dq.png",
+    "04_trajectory_tracking\\plots\\figure_eight_error.png",
+    "04_trajectory_tracking\\plots\\figure_eight_path.png",
+    "04_trajectory_tracking\\plots\\figure_eight_q.png",
+    "04_trajectory_tracking\\plots\\figure_eight_tau.png",
+    "04_trajectory_tracking\\plots\\straight_line_dq.png",
+    "04_trajectory_tracking\\plots\\straight_line_error.png",
+    "04_trajectory_tracking\\plots\\straight_line_path.png",
+    "04_trajectory_tracking\\plots\\straight_line_q.png",
+    "04_trajectory_tracking\\plots\\straight_line_tau.png",
+    "04_trajectory_tracking\\straight_line\\trajectory_straight_line.sklog.npz",
+    "05_pick_and_place_3d\\analysis\\summary.json",
+    "05_pick_and_place_3d\\data\\final_scene.png",
+    "05_pick_and_place_3d\\data\\gripper_aperture.png",
+    "05_pick_and_place_3d\\data\\joint_angles.png",
+    "05_pick_and_place_3d\\data\\joint_velocities.png",
+    "05_pick_and_place_3d\\data\\object_position.png",
+    "05_pick_and_place_3d\\data\\presentation_summary.png",
+    "05_pick_and_place_3d\\data\\results.json",
+    "05_pick_and_place_3d\\data\\trajectory.csv",
+    "05_pick_and_place_3d\\data\\trajectory_3d.png",
+    "05_pick_and_place_3d\\screenshots\\01_initial.png",
+    "05_pick_and_place_3d\\screenshots\\02_moving_to_object.png",
+    "05_pick_and_place_3d\\screenshots\\03_approach.png",
+    "05_pick_and_place_3d\\screenshots\\04_alignment.png",
+    "05_pick_and_place_3d\\screenshots\\05_gripper_closure.png",
+    "05_pick_and_place_3d\\screenshots\\06_transfer.png",
+    "05_pick_and_place_3d\\screenshots\\07_release.png",
+    "05_pick_and_place_3d\\trajectory\\joint_object_history.csv",
+    "05_pick_and_place_3d\\videos\\pick_place_demo.mp4",
+    "06_mpc_disturbance_response\\data\\disturbance_metrics.csv",
+    "06_mpc_disturbance_response\\disturbed\\disturbance_disturbed_mpc.sklog.npz",
+    "06_mpc_disturbance_response\\disturbed\\disturbance_disturbed_pd.sklog.npz",
+    "06_mpc_disturbance_response\\nominal\\disturbance_nominal_mpc.sklog.npz",
+    "06_mpc_disturbance_response\\plots\\disturbance_input.png",
+    "06_mpc_disturbance_response\\plots\\tracking_response.png",
+    "07_reproducibility\\experiment_summary\\summary.json",
+    "07_reproducibility\\exported_videos\\pick_place_demo.mp4",
+    "07_reproducibility\\simulation_logs\\controller_computed_torque.sklog.npz",
+    "07_reproducibility\\simulation_logs\\controller_inverse_dynamics_feedforward_pd.sklog.npz",
+    "07_reproducibility\\simulation_logs\\controller_mpc.sklog.npz",
+    "07_reproducibility\\simulation_logs\\controller_pd.sklog.npz",
+    "07_reproducibility\\simulation_logs\\disturbance_disturbed_mpc.sklog.npz",
+    "07_reproducibility\\simulation_logs\\disturbance_disturbed_pd.sklog.npz",
+    "07_reproducibility\\simulation_logs\\disturbance_nominal_mpc.sklog.npz",
+    "07_reproducibility\\simulation_logs\\gravity_enabled.sklog.npz",
+    "07_reproducibility\\simulation_logs\\gravity_free.sklog.npz",
+    "07_reproducibility\\simulation_logs\\trajectory_circular.sklog.npz",
+    "07_reproducibility\\simulation_logs\\trajectory_figure_eight.sklog.npz",
+    "07_reproducibility\\simulation_logs\\trajectory_straight_line.sklog.npz",
+    "configurations\\reach_gravity.toml",
+    "configurations\\reach_zero_gravity.toml",
+    "scripts\\run_experiments.py",
+    "README.md",
+    "07_reproducibility/run_metadata/manifest.json"
+  ],
+  "summaries": {
+    "kinematics": {
+      "forward_configurations": 5.0,
+      "inverse_targets": 4.0,
+      "max_ik_residual_m": 5.284493311397887e-07,
+      "successful_ik_targets": 4.0,
+      "sampled_workspace_points": 6561.0
+    },
+    "gravity_dynamics": {
+      "samples": 51,
+      "duration_s": 0.5,
+      "gravity_vs_zero_max_q_difference_rad": 1.3413225710988521,
+      "gravity_energy_range_J": 1.0663786298437117e-08,
+      "zero_gravity_energy_range_J": 0.0,
+      "static_holding_rows": 4
+    },
+    "controllers": {
+      "pd": {
+        "joint_rmse_rad": 0.5624244600125681,
+        "joint_max_abs_error_rad": 1.34159343438285,
+        "joint_mean_abs_error_rad": 0.4319480792436774,
+        "settling_time_s": -1.0,
+        "overshoot_rad": 0.3602617546967508,
+        "peak_torque_Nm": 469.8474921205669,
+        "integrated_squared_error_rad2_s": 1.5891996672401443,
+        "endpoint_rmse_m": 1.2899749912113256,
+        "wall_runtime_s": 0.0781500999992204,
+        "mpc_mean_call_ms": 0.0
+      },
+      "inverse_dynamics_feedforward_pd": {
+        "joint_rmse_rad": 0.0010132434896784359,
+        "joint_max_abs_error_rad": 0.001871455959428281,
+        "joint_mean_abs_error_rad": 0.0008590257891880181,
+        "settling_time_s": 0.0,
+        "overshoot_rad": 0.0,
+        "peak_torque_Nm": 13.776047665811907,
+        "integrated_squared_error_rad2_s": 5.152772500757027e-06,
+        "endpoint_rmse_m": 0.001748260978315936,
+        "wall_runtime_s": 0.09792790000028617,
+        "mpc_mean_call_ms": 0.0
+      },
+      "computed_torque": {
+        "joint_rmse_rad": 0.0009278455385457538,
+        "joint_max_abs_error_rad": 0.0015231450440760241,
+        "joint_mean_abs_error_rad": 0.0007934042853855025,
+        "settling_time_s": 0.0,
+        "overshoot_rad": 0.0,
+        "peak_torque_Nm": 13.77146564070396,
+        "integrated_squared_error_rad2_s": 4.3055433729683e-06,
+        "endpoint_rmse_m": 0.0011915359330974809,
+        "wall_runtime_s": 0.13619120000021212,
+        "mpc_mean_call_ms": 0.0
+      },
+      "mpc": {
+        "joint_rmse_rad": 0.21185482805074526,
+        "joint_max_abs_error_rad": 0.3527502522070891,
+        "joint_mean_abs_error_rad": 0.16965950163165947,
+        "settling_time_s": -1.0,
+        "overshoot_rad": 0.0898260276513681,
+        "peak_torque_Nm": 15.890050597270054,
+        "integrated_squared_error_rad2_s": 0.22490052355821727,
+        "endpoint_rmse_m": 0.5585884802856744,
+        "wall_runtime_s": 19.676680800000213,
+        "mpc_mean_call_ms": 155.50103571429588
+      }
+    },
+    "trajectory_tracking": {
+      "straight_line": {
+        "endpoint_rmse_m": 0.00013912055476230896,
+        "endpoint_max_error_m": 0.00019796218721543086,
+        "endpoint_mean_error_m": 0.00012489438736293645,
+        "duration_s": 2.4999999999999907,
+        "peak_torque_Nm": 12.410908986864184,
+        "max_joint_speed_rad_s": 0.2908393656211584
+      },
+      "circular": {
+        "endpoint_rmse_m": 0.0017530694659608351,
+        "endpoint_max_error_m": 0.006972726485226184,
+        "endpoint_mean_error_m": 0.0011443834709675017,
+        "duration_s": 2.4999999999999907,
+        "peak_torque_Nm": 23.402815038226848,
+        "max_joint_speed_rad_s": 0.46923309550433356
+      },
+      "figure_eight": {
+        "endpoint_rmse_m": 0.0022635281828163865,
+        "endpoint_max_error_m": 0.008026815683267591,
+        "endpoint_mean_error_m": 0.00166985064442857,
+        "duration_s": 2.4999999999999907,
+        "peak_torque_Nm": 12.481278508596668,
+        "max_joint_speed_rad_s": 0.7989727187374395
+      }
+    },
+    "3d_pick_place": {
+      "controller": "computed-torque",
+      "completed": true,
+      "success": true,
+      "grasped": true,
+      "placed": true,
+      "frame_count": 136,
+      "simulation_duration_seconds": 4.05,
+      "object_start_position_m": [
+        1.45,
+        0.2,
+        0.5
+      ],
+      "destination_m": [
+        0.8,
+        1.1,
+        0.7
+      ],
+      "final_object_position_m": [
+        0.8,
+        1.1,
+        0.7000000000000001
+      ],
+      "final_position_error_m": 1.1102230246251565e-16,
+      "maximum_joint_speed_rad_s": 3.563678139924767,
+      "maximum_joint_tracking_error_rad": 1.083880197300367,
+      "minimum_gripper_aperture_m": 0.08,
+      "joint_angle_limits_degrees": [
+        [
+          -180,
+          180
+        ],
+        [
+          0,
+          180
+        ],
+        [
+          0,
+          180
+        ],
+        [
+          -90,
+          90
+        ]
+      ],
+      "link_lengths_m": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "nominal_masses_kg": {
+        "upper_arm": 1.0,
+        "forearm": 0.75,
+        "gripper": 0.2,
+        "object_payload": 0.1
+      },
+      "notes": "3D demo uses a nominal rigid-link model for computed torque and a geometric spherical-proxy grasp rule; it is not a general contact-dynamics simulator.",
+      "return_home_supported": false,
+      "return_home_note": "The existing path ends at placement; it has no return-home segment.",
+      "physical_contact_model": false,
+      "screenshots": [
+        "01_initial",
+        "02_moving_to_object",
+        "03_approach",
+        "04_alignment",
+        "05_gripper_closure",
+        "06_transfer",
+        "07_release"
+      ]
+    },
+    "mpc_disturbance": {
+      "nominal_mpc": {
+        "joint_rmse_rad": 0.08069007976593587,
+        "joint_max_abs_error_rad": 0.1273207126662333,
+        "joint_mean_abs_error_rad": 0.06651247812285137,
+        "settling_time_s": -1.0,
+        "overshoot_rad": 0.028803157165860738,
+        "peak_torque_Nm": 14.753940098575686,
+        "integrated_squared_error_rad2_s": 0.03924660427478963,
+        "endpoint_rmse_m": 0.21199975282342248,
+        "wall_runtime_s": 18.006248400000004,
+        "mpc_mean_call_ms": 0.0
+      },
+      "disturbed_mpc": {
+        "joint_rmse_rad": 0.15976402185714433,
+        "joint_max_abs_error_rad": 0.31246896761640003,
+        "joint_mean_abs_error_rad": 0.12953199178842825,
+        "settling_time_s": -1.0,
+        "overshoot_rad": 0.0744173847078286,
+        "peak_torque_Nm": 24.09899417631629,
+        "integrated_squared_error_rad2_s": 0.15421020703202007,
+        "endpoint_rmse_m": 0.42405931076892006,
+        "wall_runtime_s": 16.432078300000285,
+        "mpc_mean_call_ms": 0.0
+      },
+      "disturbed_pd": {
+        "joint_rmse_rad": 0.727884641049052,
+        "joint_max_abs_error_rad": 1.13307230477847,
+        "joint_mean_abs_error_rad": 0.6431392155915377,
+        "settling_time_s": -1.0,
+        "overshoot_rad": 0.0,
+        "peak_torque_Nm": 271.2409390044105,
+        "integrated_squared_error_rad2_s": 3.1946319220357293,
+        "endpoint_rmse_m": 1.1059635959424488,
+        "wall_runtime_s": 0.06960569999955624,
+        "mpc_mean_call_ms": 0.0
+      }
+    }
+  }
+}

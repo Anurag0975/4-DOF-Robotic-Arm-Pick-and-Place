@@ -1,0 +1,113 @@
+site_name: Skelarm Documentation
+site_description: A simple dynamics simulator for a configurable planar robot arm.
+repo_url: https://github.com/hrshtst/skelarm
+repo_name: hrshtst/skelarm
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - content.code.copy
+  palette:
+    # Palette toggle for light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: purple
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+
+    # Palette toggle for dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: lime
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            docstring_style: numpy
+            show_source: true
+            show_root_heading: true
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_css:
+  - stylesheets/mermaid-zoom.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js
+  - javascripts/mermaid-zoom.js
+
+nav:
+  - Home: index.md
+  - Getting Started: getting_started.md
+  - User Guides:
+      - Configure a Robot: guides/robot_configuration.md
+      - Kinematics and Posing: guides/kinematics_and_posing.md
+      - Simulate Dynamics: guides/simulate_dynamics.md
+      - Run Controlled Scenarios: guides/running_scenarios.md
+      - Control Configuration Reference: guides/control_configuration.md
+      - Record, Replay, and Re-simulate: guides/recording_replay.md
+      - Teach and Track Trajectories: guides/teaching_trajectories.md
+      - Joint Limits: guides/joint_limits.md
+      - Tool and CLI Reference: guides/tools_reference.md
+  - Developer Guides:
+      - Python API Quick Start: guides/python_api.md
+      - Defining a Task: guides/defining_a_task.md
+      - Defining a Controller: guides/defining_a_controller.md
+      - Architecture: api/architecture.md
+      - Development and Testing: guides/development.md
+  - Theory Reference:
+      - Overview: reference/index.md
+      - Kinematics: reference/01_kinematics.md
+      - Differential Kinematics: reference/02_differential_kinematics.md
+      - Inverse Dynamics: reference/03_inverse_dynamics.md
+      - Forward Dynamics: reference/04_forward_dynamics.md
+      - Numerical Methods: reference/05_numerical_methods.md
+      - Numerical Inverse Kinematics: reference/06_numerical_inverse_kinematics.md
+      - Trajectory Tracking Control: reference/07_control.md
+      - Reaching Control: reference/08_reaching_control.md
+      - Trajectory Filtering & Interpolation: reference/09_trajectory_filtering.md
+  - API Reference:
+      - Skeleton: api/skeleton.md
+      - Kinematics: api/kinematics.md
+      - Dynamics: api/dynamics.md
+      - Trajectory: api/trajectory.md
+      - Curves: api/curves.md
+      - Interpolation: api/interpolation.md
+      - Filtering: api/filtering.md
+      - Control: api/control.md
+      - Reaching: api/reaching.md
+      - MPC: api/mpc.md
+      - Scenario: api/scenario.md
+      - Recording: api/recording.md
+      - Forces: api/forces.md
+      - Plotting: api/plotting.md
+      - Canvas: api/canvas.md
+      - Simulator: api/simulator.md
+      - Widgets: api/widgets.md
