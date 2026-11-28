@@ -1,4 +1,4 @@
-# skelarm
+
 
 A lightweight, physics-based dynamics simulator for a configurable planar robot
 arm. `skelarm` treats the robot as a "skeleton" of N links and focuses on
@@ -9,7 +9,7 @@ Define a robot in TOML, pose it interactively, simulate it under torque control,
 run controlled tasks from a single scenario file, and record every run to a
 self-contained log that replays, plots, and exports to video.
 
-Full documentation: **<https://hrshtst.github.io/skelarm/>**
+
 
 ![A controlled reach replayed with the side panel: the arm swings to the target while the sliders and readouts track every joint](docs/assets/reach.gif)
 
@@ -187,11 +187,6 @@ GPLv3
 
 ## AI Assistance & Development Workflow
 
-This project is developed with the assistance of AI coding agents: the
-maintainer ([@hrshtst](https://github.com/hrshtst)) writes the project
-guidance and theoretical reference material, the AI implements against them, and
-the maintainer reviews, tests, and revises every change. All responsibility for
-the code in this repository lies with the maintainer.
 
 External contributors are welcome to use AI tools under the same standard: if
 you use AI to generate code for a pull request, **disclose it in the PR
